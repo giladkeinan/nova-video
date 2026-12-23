@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>בדיקת קול</title>
+<style>body{margin:0 auto;max-width:32em;padding:20px;font:18px/1.6 Arial,sans-serif;background:#fff;color:#111}h1{font-size:26px;margin:0 0 8px}button{display:block;width:100%;margin:12px 0;padding:16px;font:bold 19px Arial,sans-serif;border:0;border-radius:8px;background:#1f4e8c;color:#fff}pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#eee;padding:10px}</style></head>
+<body><h1>בדיקת קול</h1><p>הגבירו את הקול ולחצו על הכפתורים אחד אחרי השני. בכל אחד אמורים להישמע שלושה צלילים. רשמו באילו מספרים שמעתם קול.</p>
+<button id="b1">1 - צליל של הדפדפן</button><button id="b2">2 - קובץ AAC</button><button id="b3">3 - קובץ Opus</button>
+<p>פרטי הדפדפן והתוצאות (אפשר לצלם מסך ולשלוח):</p><pre id="log"></pre>
+<script>
+const log=t=>document.getElementById('log').textContent+=t+'\n';
+const c=document.createElement('video');
+log(navigator.userAgent);
+log('AAC: '+(c.canPlayType('audio/mp4; codecs="mp4a.40.2"')||'no')+' | Opus: '+(c.canPlayType('video/mp4; codecs="avc1.640028, opus"')||'no'));
+b1.onclick=()=>{const a=new AudioContext();[523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.5;o.connect(g).connect(a.destination);o.start(a.currentTime+i);o.stop(a.currentTime+i+1);});log('1: '+a.state);};
+const file=(n,f)=>{const a=new Audio(f);a.onended=()=>log(n+': played to end');a.onerror=()=>log(n+': error '+a.error.message);a.play().catch(e=>log(n+': '+e.name));};
+b2.onclick=()=>file(2,'test-aac.m4a');b3.onclick=()=>file(3,'test-opus.webm');
+</script></body></html>

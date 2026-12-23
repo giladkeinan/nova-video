@@ -33,7 +33,9 @@ button:focus-visible{outline:3px solid #6cf;outline-offset:4px}
 <script>
 const v=document.getElementById('v'),stage=document.getElementById('stage'),start=document.getElementById('start'),msg=document.getElementById('msg');
 const tall=matchMedia('(orientation: portrait)');
-const pick=()=>tall.matches?'video-tall.mp4?v=2':'video-wide.mp4';
+// Some Android phones play the AAC sound silently, so Android gets Opus sound.
+const opus=/Android/i.test(navigator.userAgent)&&v.canPlayType('video/mp4; codecs="avc1.640028, opus"')!=='';
+const pick=()=>opus?(tall.matches?'video-tall-opus.mp4':'video-wide-opus.mp4'):(tall.matches?'video-tall.mp4?v=2':'video-wide.mp4');
 let current=pick(),started=false;
 v.src=current;
 // Turning the phone switches to the version that fits, at the same moment.
