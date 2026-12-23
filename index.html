@@ -33,7 +33,7 @@ button:focus-visible{outline:3px solid #6cf;outline-offset:4px}
 <script>
 const v=document.getElementById('v'),stage=document.getElementById('stage'),start=document.getElementById('start'),msg=document.getElementById('msg');
 const tall=matchMedia('(orientation: portrait)');
-const pick=()=>tall.matches?'video-tall.mp4':'video-wide.mp4';
+const pick=()=>tall.matches?'video-tall.mp4?v=2':'video-wide.mp4';
 let current=pick(),started=false;
 v.src=current;
 // Turning the phone switches to the version that fits, at the same moment.
@@ -46,6 +46,7 @@ function play(){
   msg.textContent=''; started=true; start.hidden=true; stage.classList.add('playing');
   const fs=stage.requestFullscreen||stage.webkitRequestFullscreen;
   if(fs){try{const r=fs.call(stage); if(r&&r.catch) r.catch(()=>{});}catch(e){}}
+  v.muted=false; v.volume=1;
   v.play().catch(()=>{ if(v.error) fail(); });
 }
 function stop(){
